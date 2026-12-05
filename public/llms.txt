@@ -1,6 +1,6 @@
 # devmatei
 
-> Matei (devmatei). Full-stack developer from the Republic of Moldova building type-safe web apps, APIs, and open-source tools. Maintains make-a-wrapped, an open-source Wrapped generator for ListenBrainz, Last.fm, and Navidrome.
+> Matei (devmatei). Full-stack developer from the Republic of Moldova building type-safe web apps, APIs, and open-source tools. Part of the Sonosphere (sonosphere.fm) team, where he designed the Year In Music report. Maintains make-a-wrapped, an open-source Wrapped generator for ListenBrainz, Last.fm, and Navidrome. Reviews PRs for is-a.dev and is-a.bot.
 
 ## Optional
 

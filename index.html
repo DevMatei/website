@@ -63,31 +63,60 @@
     <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="content">
-        <div class="title">
-            <h1 style="font-size: 38px;"><b>Hey, I'm DevMatei.</b></h1>
-        </div>
-        <p>I am a teen full-stack developer from Moldova. I build web apps and tools, mostly in Python and JS/TS, and I'm currently learning C++.</p>
-        <p>I'm on the team at <a href="https://sonosphere.fm">Sonosphere</a>, where I designed <a href="https://sonosphere.fm/user/devmatei/full-orbit">Full Orbit</a>, their Year In Music report.</p>
-        <p>I also maintain <a href="https://wrapped.devmatei.com">make-a-wrapped</a>, a really cool (totally not being biased) "spotify wrapped" style poster generator for 9 services like last.fm and listenbrainz. In December 2026 it got almost 19k visitors in one week (about 7.5k in a single day) and I kept it up and running.</p>
-        <p id="mw-stats" class="live" hidden></p>
-        <p>On the side I review PRs for <a href="https://is-a.dev">is-a.dev</a> and <a href="https://is-a.bot">is-a.bot</a>, and I occasionally <a href="https://devmatei.com/blog">blog</a> about pretty much everything (it's <a href="https://github.com/devmatei/blog">open-source</a> too).</p>
-        <p>Want to get in touch? You can email me at <a href="mailto:hello@devmatei.com">hello@devmatei.com</a> or DM me on <a href="https://x.com/thedevmatei">Twitter</a>.</p>
-    </div>
-    <nav class="socials" aria-label="Social links">
-        <a href="https://github.com/devmatei" style="--icon: url('/assets/github.svg')" aria-label="GitHub"></a>
-        <a href="https://x.com/thedevmatei" style="--icon: url('/assets/x.svg')" aria-label="X (formerly known as Twitter)"></a>
-        <a href="https://bsky.app/profile/devmatei.com" style="--icon: url('/assets/bluesky.svg')" aria-label="Bluesky"></a>
-        <a href="https://discord.com/users/784443338627612673" style="--icon: url('/assets/discord.svg')" aria-label="Discord"></a>
-        <a href="/youtube" style="--icon: url('/assets/youtube.svg')" aria-label="YouTube"></a>
-        <a href="mailto:hello@devmatei.com" style="--icon: url('/assets/mail.svg')" aria-label="Email"></a>
-    </nav>
-    <p id="listening" class="live listening" hidden>🎧 <a href="https://listenbrainz.org/user/devmatei/"></a><span></span></p>
-    <section id="heatmap" class="heatmap">
-        <div id="heatmap-grid" class="heatmap-grid"></div>
-        <div id="heatmap-total"></div>
-    </section>
-    <div class="switcher">
+    <main class="page">
+        <header class="hero reveal" style="--i: 0">
+            <div class="avatar">
+                <img src="/assets/pfp.png" alt="" width="96" height="96" />
+            </div>
+            <h1>Hey, I'm <span class="name">DevMatei</span>.</h1>
+            <p class="tagline">teen full-stack developer from Moldova 🇲🇩</p>
+            <p class="intro">I build web apps and tools, mostly in Python and JS/TS, and I'm currently learning C++.</p>
+        </header>
+
+        <p id="listening" class="listening reveal" style="--i: 1" hidden>
+            <span class="cover"></span><a href="https://listenbrainz.org/user/devmatei/"></a><small></small>
+        </p>
+
+        <nav class="socials reveal" style="--i: 2" aria-label="Social links">
+            <a href="https://github.com/devmatei" style="--icon: url('/assets/github.svg')" aria-label="GitHub"></a>
+            <a href="https://x.com/thedevmatei" style="--icon: url('/assets/x.svg')" aria-label="X (formerly known as Twitter)"></a>
+            <a href="https://bsky.app/profile/devmatei.com" style="--icon: url('/assets/bluesky.svg')" aria-label="Bluesky"></a>
+            <a href="https://discord.com/users/784443338627612673" style="--icon: url('/assets/discord.svg')" aria-label="Discord"></a>
+            <a href="/youtube" style="--icon: url('/assets/youtube.svg')" aria-label="YouTube"></a>
+            <a href="mailto:hello@devmatei.com" style="--icon: url('/assets/mail.svg')" aria-label="Email"></a>
+        </nav>
+
+        <section class="work reveal" style="--i: 3">
+            <h2>what i'm up to</h2>
+            <ul class="now">
+                <li style="--icon: url('/assets/sonosphere.svg')">
+                    <h3><a href="https://sonosphere.fm">Sonosphere</a> <span class="role">team</span></h3>
+                    <p>I designed <a href="https://sonosphere.fm/user/devmatei/full-orbit">Full Orbit</a>, Sonosphere's Year In Music report.</p>
+                </li>
+                <li style="--icon: url('/assets/disc.svg')">
+                    <h3><a href="https://wrapped.devmatei.com">make-a-wrapped</a> <span class="role">maintainer</span></h3>
+                    <p>A really cool (totally not being biased) "spotify wrapped" style poster generator for 9 services like last.fm and listenbrainz. In December 2026 it got almost 19k visitors in one week (about 7.5k in a single day) and I kept it up and running.</p>
+                    <p id="mw-stats" class="stats" hidden></p>
+                </li>
+                <li style="--icon: url('/assets/pr.svg')">
+                    <h3>PR reviewer</h3>
+                    <p>I review PRs for <a href="https://is-a.dev">is-a.dev</a> and <a href="https://is-a.bot">is-a.bot</a>, free subdomains for developers.</p>
+                </li>
+                <li style="--icon: url('/assets/book.svg')">
+                    <h3><a href="https://devmatei.com/blog">blog</a></h3>
+                    <p>I occasionally write about pretty much everything. It's <a href="https://github.com/devmatei/blog">open-source</a> too.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="heatmap" class="heatmap reveal" style="--i: 6">
+            <div id="heatmap-grid" class="heatmap-grid"></div>
+            <div id="heatmap-total"></div>
+        </section>
+
+        <p class="contact reveal" style="--i: 6">Want to get in touch? Email me at <a href="mailto:hello@devmatei.com">hello@devmatei.com</a> or DM me on <a href="https://x.com/thedevmatei">Twitter</a>.</p>
+    </main>
+    <footer class="switcher reveal" style="--i: 7">
         <div class="ring">
             <a class="button" href="https://ring.devmatei.com/prev/devmatei" aria-label="Previous site">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
@@ -113,6 +142,6 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
         </div>
-    </div>
+    </footer>
 </body>
 </html>

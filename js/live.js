@@ -40,10 +40,18 @@ async function listening() {
     if (!listen) return;
     text = `last played ${ago(listen.listened_at)}`;
   }
-  const { track_name, artist_name } = listen.track_metadata;
+
+  const { track_name, artist_name, mbid_mapping } = listen.track_metadata;
   const el = document.getElementById('listening');
   el.querySelector('a').textContent = `${track_name} by ${artist_name}`;
-  el.querySelector('span').textContent = ` · ${text}`;
+  el.querySelector('small').textContent = ` · ${text}`;
+
+  const mbid = mbid_mapping?.caa_release_mbid;
+  const id = mbid_mapping?.caa_id;
+  if (/^[0-9a-f-]{36}$/.test(mbid) && /^\d+$/.test(id)) {
+    el.querySelector('.cover').style.backgroundImage =
+      `url("https://coverartarchive.org/release/${mbid}/${id}-250.jpg")`;
+  }
   el.hidden = false;
 }
 

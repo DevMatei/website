@@ -14,3 +14,34 @@ Promise.allSettled([
   el.textContent = bits.join(' · ');
   el.hidden = false;
 });
+
+// what im listening to, from listenbrainz
+const LB = 'https://api.listenbrainz.org/1/user/devmatei';
+
+function ago(ts) {
+  const s = Date.now() / 1000 - ts;
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`;
+  if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+  return `${Math.round(s / 86400)}d ago`;
+}
+
+async function listening() {
+  const now = await fetch(`${LB}/playing-now`).then(r => r.json());
+  let listen = now.payload.listens[0];
+  let text;
+  if (listen) {
+    text = 'now playing';
+  } else {
+    const last = await fetch(`${LB}/listens?count=1`).then(r => r.json());
+    listen = last.payload.listens[0];
+    if (!listen) return;
+    text = `last played ${ago(listen.listened_at)}`;
+  }
+  const { track_name, artist_name } = listen.track_metadata;
+  const el = document.getElementById('listening');
+  el.querySelector('a').textContent = `${track_name} by ${artist_name}`;
+  el.querySelector('span').textContent = ` · ${text}`;
+  el.hidden = false;
+}
+
+listening().catch(() => {});

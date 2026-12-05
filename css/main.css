@@ -205,3 +205,8 @@ a:active {
   opacity: .6;
   margin-top: -.5rem;
 }
+
+.listening {
+  margin: .75rem 0 0;
+  text-align: center;
+}

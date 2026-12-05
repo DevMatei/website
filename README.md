@@ -7,7 +7,7 @@ I do not hate AI or anything like that I just want to code by myself (AI will st
 
 ## Preview/Hosting
 
-Currently hosted on Cloudflare Pages
+Currently hosted on Cloudflare Workers (static assets)
 
 https://devmatei.com/
 

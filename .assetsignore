@@ -3,3 +3,5 @@ sitemap-gen.py
 README.md
 LICENSE
 .gitignore
+.git
+.env

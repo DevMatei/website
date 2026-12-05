@@ -199,3 +199,9 @@ a:active {
 .content a[href*="mailto:"]     { --icon: url("/assets/mail.svg"); }
 .content a[href*="devmatei.com/blog"]     { --icon: url("/assets/book.svg"); }
 .content a[href*="sonosphere.fm"]     { --icon: url("/assets/sonosphere.svg"); }
+
+.live {
+  font-size: .8rem;
+  opacity: .6;
+  margin-top: -.5rem;
+}

@@ -51,8 +51,19 @@ h2 {
 
 .switcher {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   margin-top: 1rem;
+}
+
+.switcher .ring {
+  display: flex;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .switcher .divider { display: none; }
 }
 
 .switcher .button {

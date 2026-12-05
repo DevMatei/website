@@ -6,13 +6,16 @@ Promise.allSettled([
   fetch(WRAPS).then(r => r.json()).then(d => Number(d.value)),
   fetch(REPO).then(r => r.json()).then(d => d.stargazers_count),
 ]).then(([wraps, stars]) => {
-  const bits = [];
-  if (wraps.value > 0) bits.push(`${wraps.value.toLocaleString()} wraps made since Oct 2025`);
-  if (stars.value > 0) bits.push(`${stars.value.toLocaleString()} stars on GitHub`);
-  if (!bits.length) return;
   const el = document.getElementById('mw-stats');
-  el.textContent = bits.join(' · ');
-  el.hidden = false;
+  if (wraps.value > 0) el.append(`${wraps.value.toLocaleString()} wraps made since Oct 2025`);
+  if (stars.value > 0) {
+    if (el.childNodes.length) el.append(' · ');
+    const a = document.createElement('a');
+    a.href = 'https://github.com/devmatei/make-a-wrapped';
+    a.textContent = `${stars.value.toLocaleString()} stars on GitHub`;
+    el.append(a);
+  }
+  el.hidden = !el.childNodes.length;
 });
 
 // what im listening to, from listenbrainz

@@ -79,48 +79,25 @@ p {
   .reveal { animation: none; }
 }
 
-/* top bar */
-.top {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  font-weight: 700;
+/* intro */
+.intro {
+  margin: 3rem 0 3.5rem;
 }
 
 .avatar {
-  width: 2.75rem;
-  height: 2.75rem;
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 1.25rem;
   border-radius: 50%;
   border: 2px solid var(--overlay);
   background: var(--surface);
   object-fit: cover;
 }
 
-.top nav {
-  margin-left: auto;
-  display: flex;
-  gap: 1.25rem;
-  font-weight: 400;
-}
-
-.top nav a {
-  color: var(--subtle);
-  text-decoration: none;
-}
-
-.top nav a:hover {
-  color: var(--text);
-}
-
-/* intro */
-.intro {
-  margin: 4.5rem 0 4rem;
-}
-
 .intro h1 {
-  font-size: clamp(2.2rem, 7vw, 3.4rem);
-  letter-spacing: -.02em;
-  max-width: 16ch;
+  font-size: clamp(2.2rem, 7vw, 3rem);
+  letter-spacing: -.01em;
 }
 
 .intro p {
@@ -422,7 +399,9 @@ p {
 @media (max-width: 600px) {
   body { padding-top: 1rem; }
 
-  .intro { margin: 3rem 0 2.5rem; }
+  .intro { margin: 2rem 0 2.5rem; }
+
+  .avatar { width: 4.25rem; height: 4.25rem; }
 
   .intro p { font-size: 1rem; }
 

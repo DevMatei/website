@@ -147,6 +147,17 @@ p {
   color: var(--text);
 }
 
+.project .big {
+  margin-bottom: .6rem;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.project .big b {
+  color: var(--purple);
+}
+
 .shots {
   display: grid;
   gap: .6rem;
@@ -405,6 +416,8 @@ p {
   .intro p { font-size: 1rem; }
 
   .project { padding: 1.75rem 0; }
+
+  .project .big { font-size: 1.15rem; }
 
   .project h2,
   .offer h2,

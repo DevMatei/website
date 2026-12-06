@@ -64,57 +64,92 @@
 </head>
 <body>
     <main class="page">
-        <header class="hero reveal" style="--i: 0">
-            <div class="avatar">
-                <img src="/assets/pfp.png" alt="" width="96" height="96" />
-            </div>
-            <h1>Hey, I'm <span class="name">DevMatei</span>.</h1>
-            <p class="tagline">teen full-stack developer from Moldova 🇲🇩</p>
-            <p class="intro">I build web apps and tools, mostly in Python and JS/TS, and I'm currently learning C++.</p>
+        <header class="top reveal">
+            <img class="avatar" src="/assets/pfp.png" alt="" width="44" height="44" />
+            <span>devmatei</span>
+            <nav>
+                <a href="#work">work</a>
+                <a href="#contact">contact</a>
+            </nav>
         </header>
 
-        <p id="listening" class="listening reveal" style="--i: 1" hidden>
-            <span class="cover"></span><a href="https://listenbrainz.org/user/devmatei/"></a><small></small>
-        </p>
-
-        <nav class="socials reveal" style="--i: 2" aria-label="Social links">
-            <a href="https://github.com/devmatei" style="--icon: url('/assets/github.svg')" aria-label="GitHub"></a>
-            <a href="https://x.com/thedevmatei" style="--icon: url('/assets/x.svg')" aria-label="X (formerly known as Twitter)"></a>
-            <a href="https://bsky.app/profile/devmatei.com" style="--icon: url('/assets/bluesky.svg')" aria-label="Bluesky"></a>
-            <a href="https://discord.com/users/784443338627612673" style="--icon: url('/assets/discord.svg')" aria-label="Discord"></a>
-            <a href="/youtube" style="--icon: url('/assets/youtube.svg')" aria-label="YouTube"></a>
-            <a href="mailto:hello@devmatei.com" style="--icon: url('/assets/mail.svg')" aria-label="Email"></a>
-        </nav>
-
-        <section class="work reveal" style="--i: 3">
-            <h2>what i'm up to</h2>
-            <ul class="now">
-                <li style="--icon: url('/assets/sonosphere.svg')">
-                    <h3><a href="https://sonosphere.fm">Sonosphere</a> <span class="role">team</span></h3>
-                    <p>I designed <a href="https://sonosphere.fm/user/devmatei/full-orbit">Full Orbit</a>, Sonosphere's Year In Music report.</p>
-                </li>
-                <li style="--icon: url('/assets/disc.svg')">
-                    <h3><a href="https://wrapped.devmatei.com">make-a-wrapped</a> <span class="role">maintainer</span></h3>
-                    <p>A really cool (totally not being biased) "spotify wrapped" style poster generator for 9 services like last.fm and listenbrainz. In December 2026 it got almost 19k visitors in one week (about 7.5k in a single day) and I kept it up and running.</p>
-                    <p id="mw-stats" class="stats" hidden></p>
-                </li>
-                <li style="--icon: url('/assets/pr.svg')">
-                    <h3>PR reviewer</h3>
-                    <p>I review PRs for <a href="https://is-a.dev">is-a.dev</a> and <a href="https://is-a.bot">is-a.bot</a>, free subdomains for developers.</p>
-                </li>
-                <li style="--icon: url('/assets/book.svg')">
-                    <h3><a href="https://devmatei.com/blog">blog</a></h3>
-                    <p>I occasionally write about pretty much everything. It's <a href="https://github.com/devmatei/blog">open-source</a> too.</p>
-                </li>
-            </ul>
+        <section class="intro reveal" style="--i: 1">
+            <h1>I make websites and web apps.</h1>
+            <p>Hey, I'm Matei, a teen full-stack developer from Moldova. I designed and built <a href="https://sonosphere.fm">Sonosphere</a>'s Year In Music report, and I run <a href="https://wrapped.devmatei.com">make-a-wrapped</a>, which had almost 19k visitors in a single week.</p>
+            <p>If you need a site or a tool built, <a href="mailto:hello@devmatei.com">email me</a>.</p>
         </section>
 
-        <section id="heatmap" class="heatmap reveal" style="--i: 6">
-            <div id="heatmap-grid" class="heatmap-grid"></div>
-            <div id="heatmap-total"></div>
+        <section id="work" class="work">
+            <article class="project reveal" style="--i: 2">
+                <div class="head">
+                    <h2><a href="https://sonosphere.fm/user/devmatei/full-orbit">Full Orbit</a></h2>
+                    <span>Sonosphere · 2026</span>
+                </div>
+                <p>Sonosphere's year in music report. I designed and built it: a story of animated slides covering your top artists, songs, biggest month, streaks and your music twin, with separate layouts for desktop and phone.</p>
+                <div class="shots orbit">
+                    <a href="/assets/work/orbit-artists.webp"><img src="/assets/work/orbit-artists.webp" alt="Full Orbit slide showing top artists orbiting a planet" width="1280" height="800" loading="lazy" /></a>
+                    <a href="/assets/work/orbit-month.webp"><img src="/assets/work/orbit-month.webp" alt="Full Orbit slide showing the biggest month as a radial chart" width="960" height="600" loading="lazy" /></a>
+                    <a href="/assets/work/orbit-streak.webp"><img src="/assets/work/orbit-streak.webp" alt="Full Orbit slide showing a 55 day listening streak" width="960" height="600" loading="lazy" /></a>
+                </div>
+                <p class="links"><a href="https://sonosphere.fm/user/devmatei/full-orbit">see mine</a></p>
+            </article>
+
+            <article class="project reveal" style="--i: 3">
+                <div class="head">
+                    <h2><a href="https://wrapped.devmatei.com">make-a-wrapped</a></h2>
+                    <span>my project · 2025 to now</span>
+                </div>
+                <p>A free, open-source Spotify Wrapped for 9 music services like last.fm, listenbrainz and jellyfin. I built and run all of it: the Python backend, the template library and visual editor, a public API and a docker setup for self-hosting. In December 2026 it had almost 19k visitors in one week (about 7.5k in a single day) and stayed up the whole time.</p>
+                <div class="shots wrapped">
+                    <a href="/assets/work/wrapped-site.webp"><img src="/assets/work/wrapped-site.webp" alt="The make-a-wrapped generator with its list of supported music services" width="1100" height="860" loading="lazy" /></a>
+                    <a href="/assets/work/wrapped-poster.webp"><img src="/assets/work/wrapped-poster.webp" alt="A poster made with make-a-wrapped using the Record Pop template" width="540" height="960" loading="lazy" /></a>
+                </div>
+                <p class="links"><a href="https://wrapped.devmatei.com">try it</a> · <a href="https://github.com/devmatei/make-a-wrapped">source</a><span id="mw-stats" hidden></span></p>
+            </article>
+
+            <article class="project small reveal" style="--i: 4">
+                <div class="head">
+                    <h2>PR reviewer</h2>
+                    <span>open source</span>
+                </div>
+                <p>I review pull requests for <a href="https://is-a.dev">is-a.dev</a> and <a href="https://is-a.bot">is-a.bot</a>, free subdomains for developers.<span id="pr-stats" hidden></span></p>
+            </article>
         </section>
 
-        <p class="contact reveal" style="--i: 6">Want to get in touch? Email me at <a href="mailto:hello@devmatei.com">hello@devmatei.com</a> or DM me on <a href="https://x.com/thedevmatei">Twitter</a>.</p>
+        <section class="offer reveal" style="--i: 5">
+            <h2>What I can build for you</h2>
+            <dl>
+                <dt>Websites</dt>
+                <dd>Sites and landing pages for businesses, creators and events, built by hand.</dd>
+                <dt>Web apps and tools</dt>
+                <dd>Dashboards, internal tools, APIs, anything with a database behind it.</dd>
+            </dl>
+        </section>
+
+        <section id="contact" class="contact reveal" style="--i: 6">
+            <h2>Got something in mind?</h2>
+            <p>Email me at <a href="mailto:hello@devmatei.com">hello@devmatei.com</a> with what you need and I'll get back to you. You can also DM me on <a href="https://x.com/thedevmatei">Twitter</a> or <a href="https://bsky.app/profile/devmatei.com">Bluesky</a>.</p>
+            <a class="button" href="mailto:hello@devmatei.com">hello@devmatei.com</a>
+        </section>
+
+        <section class="misc reveal" style="--i: 7">
+            <nav class="socials" aria-label="Social links">
+                <a href="https://github.com/devmatei" style="--icon: url('/assets/github.svg')" aria-label="GitHub"></a>
+                <a href="https://x.com/thedevmatei" style="--icon: url('/assets/x.svg')" aria-label="X (formerly known as Twitter)"></a>
+                <a href="https://bsky.app/profile/devmatei.com" style="--icon: url('/assets/bluesky.svg')" aria-label="Bluesky"></a>
+                <a href="https://discord.com/users/784443338627612673" style="--icon: url('/assets/discord.svg')" aria-label="Discord"></a>
+                <a href="/youtube" style="--icon: url('/assets/youtube.svg')" aria-label="YouTube"></a>
+                <a href="mailto:hello@devmatei.com" style="--icon: url('/assets/mail.svg')" aria-label="Email"></a>
+            </nav>
+            <section id="heatmap" class="heatmap">
+                <div id="heatmap-grid" class="heatmap-grid"></div>
+                <div id="heatmap-total"></div>
+            </section>
+            <p id="listening" class="listening" hidden>
+                <span class="cover"></span><a href="https://listenbrainz.org/user/devmatei/"></a><small></small>
+            </p>
+            <p class="blog">I also <a href="https://devmatei.com/blog">blog</a> sometimes, about pretty much everything.</p>
+        </section>
     </main>
     <footer class="switcher reveal" style="--i: 7">
         <div class="ring">

@@ -8,7 +8,6 @@
   --text: #e0def4;
   --link: #9f94f5;
   --purple: #c084fc;
-  --border: rgba(224, 222, 244, .08);
 }
 
 *, *::before, *::after {
@@ -19,10 +18,14 @@ html, body {
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
   min-height: 100dvh; /* fixes the mobile address bar jumping */
-  padding: 3rem 1rem 2rem;
+  padding: 1.5rem 1.25rem 2rem;
 
   display: flex;
   flex-direction: column;
@@ -32,7 +35,7 @@ body {
   color: var(--text);
   font-family: "Andika", sans-serif;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 a,
@@ -47,101 +50,230 @@ a {
   text-underline-offset: 3px;
 }
 
-.page {
-  width: min(40rem, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+h1, h2 {
+  margin: 0;
+  line-height: 1.2;
 }
 
-/* wow cool fade in effect (now staggered) */
+p {
+  margin: 0;
+}
+
+.page {
+  width: min(46rem, 100%);
+}
+
+/* wow cool fade in effect */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
 }
 
 .reveal {
-  animation: rise .6s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
+  animation: rise .5s ease-out both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .reveal { animation: none; }
-  * { transition: none !important; }
 }
 
-/* hero */
-.hero {
-  text-align: center;
+/* top bar */
+.top {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-weight: 700;
 }
 
 .avatar {
-  width: 6rem;
-  height: 6rem;
-  margin: 0 auto 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
-}
-
-.avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--surface);
   border: 2px solid var(--overlay);
+  background: var(--surface);
+  object-fit: cover;
 }
 
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 7vw, 2.6rem);
-  line-height: 1.15;
-  letter-spacing: -.01em;
+.top nav {
+  margin-left: auto;
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 400;
 }
 
-.name {
-  color: var(--purple);
+.top nav a {
+  color: var(--subtle);
+  text-decoration: none;
 }
 
-.tagline {
-  margin: .35rem 0 0;
+.top nav a:hover {
+  color: var(--text);
+}
+
+/* intro */
+.intro {
+  margin: 4.5rem 0 4rem;
+}
+
+.intro h1 {
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  letter-spacing: -.02em;
+  max-width: 16ch;
+}
+
+.intro p {
+  margin-top: 1rem;
+  max-width: 36rem;
+  font-size: 1.1rem;
   color: var(--subtle);
 }
 
-.intro {
-  margin: .75rem auto 0;
-  max-width: 32rem;
+/* projects */
+.project {
+  padding: 2rem 0;
+  border-top: 1px solid var(--overlay);
 }
 
-/* listening */
-.listening {
-  margin: -.25rem 0 0;
-  text-align: center;
-  font-size: .85rem;
+.project .head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-bottom: .6rem;
+}
+
+.project h2 {
+  font-size: 1.5rem;
+}
+
+.project h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project h2 a:hover {
+  text-decoration: underline;
+}
+
+.project .head span {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.project > p {
+  max-width: 38rem;
+  color: var(--subtle);
+}
+
+.project b {
+  color: var(--text);
+}
+
+.shots {
+  display: grid;
+  gap: .6rem;
+  margin: 1.25rem 0 .9rem;
+}
+
+.shots a {
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--overlay);
+  background: var(--surface);
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* one big slide on top, two below */
+.shots.orbit {
+  grid-template-columns: 1fr 1fr;
+}
+
+.shots.orbit a:first-child {
+  grid-column: 1 / -1;
+}
+
+/* generator (1100x860) next to the poster (9:16), same height */
+.shots.wrapped {
+  grid-template-columns: 2.274fr 1fr;
+}
+
+.project .links {
+  font-size: .95rem;
   color: var(--muted);
 }
 
-.listening[hidden] { display: none; }
+.project.small {
+  padding-bottom: 2.5rem;
+}
 
-.listening .cover {
+/* offer */
+.offer,
+.contact {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--overlay);
+}
+
+.offer h2,
+.contact h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.offer dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: .75rem 1.5rem;
+}
+
+.offer dt {
+  font-weight: 700;
+}
+
+.offer dd {
+  margin: 0;
+  color: var(--subtle);
+}
+
+/* contact */
+.contact p {
+  max-width: 36rem;
+  color: var(--subtle);
+}
+
+.button,
+.button:visited {
   display: inline-block;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-right: .4rem;
-  border-radius: 3px;
-  vertical-align: -.2em;
-  background: var(--subtle) center / cover;
-  -webkit-mask: url("/assets/headphones.svg") no-repeat center / contain;
-  mask: url("/assets/headphones.svg") no-repeat center / contain;
+  margin-top: 1.25rem;
+  padding: .6rem 1.1rem;
+  border-radius: 8px;
+  background: var(--purple);
+  color: var(--base);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .15s;
 }
 
-/* real album art, no mask */
-.listening .cover[style*="background-image"] {
-  -webkit-mask: none;
-  mask: none;
+.button:hover {
+  background: var(--text);
+  color: var(--base);
 }
 
-/* socials */
+/* socials, heatmap, listening */
+.misc {
+  padding-top: 2rem;
+  border-top: 1px solid var(--overlay);
+  text-align: center;
+}
+
 .socials {
   display: flex;
   justify-content: center;
@@ -170,80 +302,9 @@ h1 {
   mask: var(--icon) no-repeat center / contain;
 }
 
-/* what im up to */
-.work h2 {
-  margin: 0 0 .25rem;
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--subtle);
-}
-
-.now {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.now li {
-  position: relative;
-  padding: .9rem 0 .9rem 2rem;
-  border-top: 1px dashed var(--overlay);
-}
-
-.now li:last-child {
-  border-bottom: 1px dashed var(--overlay);
-}
-
-.now li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.15rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  background: var(--link);
-  -webkit-mask: var(--icon) no-repeat center / contain;
-  mask: var(--icon) no-repeat center / contain;
-}
-
-.now h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.4;
-}
-
-.now h3 a {
-  color: var(--text);
-}
-
-.role {
-  margin-left: .25rem;
-  font-size: .8rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.now p {
-  margin: .2rem 0 0;
-  color: var(--subtle);
-}
-
-.now .stats {
-  margin-top: .4rem;
-  font-size: .8rem;
-  color: var(--muted);
-}
-
-.now .stats a {
-  color: var(--muted);
-}
-
-.now .stats[hidden] { display: none; }
-
-/* heatmap */
 .heatmap {
-  margin-top: .5rem;
-  text-align: center;
+  margin: 1.5rem auto 0;
+  max-width: 36rem;
 }
 
 .heatmap-grid {
@@ -270,9 +331,40 @@ h1 {
 .heatmap-cell[data-level="4"] { background: var(--purple); }
 
 #heatmap-total {
-  margin-top: .6rem;
+  margin-top: .5rem;
   font-size: .75rem;
   color: var(--muted);
+}
+
+.listening,
+.blog {
+  margin-top: 1rem;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.blog {
+  margin-top: .35rem;
+}
+
+.listening[hidden] { display: none; }
+
+.listening .cover {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-right: .4rem;
+  border-radius: 3px;
+  vertical-align: -.2em;
+  background: var(--subtle) center / cover;
+  -webkit-mask: url("/assets/headphones.svg") no-repeat center / contain;
+  mask: url("/assets/headphones.svg") no-repeat center / contain;
+}
+
+/* real album art, no mask */
+.listening .cover[style*="background-image"] {
+  -webkit-mask: none;
+  mask: none;
 }
 
 /* 404 page */
@@ -280,13 +372,6 @@ h1 {
   max-width: 37rem;
   margin: auto 0;
   text-align: center;
-}
-
-/* contact */
-.contact {
-  margin: 0;
-  text-align: center;
-  color: var(--subtle);
 }
 
 /* webrings */
@@ -308,11 +393,12 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--subtle);
-  text-decoration: none;
+  margin: 0;
   padding: .2rem .55rem;
   border-radius: 8px;
-  transition: background .15s, color .15s;
+  background: none;
+  color: var(--subtle);
+  font-weight: 400;
 }
 
 .switcher .button:hover {
@@ -334,13 +420,31 @@ h1 {
 
 /* phones */
 @media (max-width: 600px) {
-  body { padding-top: 2rem; }
+  body { padding-top: 1rem; }
 
-  .page { gap: 1rem; }
+  .intro { margin: 3rem 0 2.5rem; }
 
-  .avatar { width: 5rem; height: 5rem; }
+  .intro p { font-size: 1rem; }
 
-  .now li { padding-left: 1.75rem; }
+  .project { padding: 1.75rem 0; }
+
+  .project h2,
+  .offer h2,
+  .contact h2 { font-size: 1.3rem; }
+
+  .shots { gap: .4rem; }
+
+  .offer dl {
+    grid-template-columns: 1fr;
+    gap: .15rem;
+  }
+
+  .offer dd { margin-bottom: .75rem; }
+
+  .button {
+    display: block;
+    text-align: center;
+  }
 
   .switcher { flex-direction: column; gap: .25rem; }
 

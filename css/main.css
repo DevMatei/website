@@ -81,18 +81,17 @@ p {
 
 /* intro */
 .intro {
+  display: flow-root; /* keep the floated pfp inside */
   margin: 3rem 0 3.5rem;
 }
 
+/* the character, no circle crop */
 .avatar {
-  display: block;
-  width: 5rem;
-  height: 5rem;
-  margin-bottom: 1.25rem;
-  border-radius: 50%;
-  border: 2px solid var(--overlay);
-  background: var(--surface);
-  object-fit: cover;
+  float: right;
+  width: 10rem;
+  height: auto;
+  margin: -1rem -1rem .5rem 1rem;
+  shape-outside: circle(45%);
 }
 
 .intro h1 {
@@ -401,7 +400,7 @@ p {
 
   .intro { margin: 2rem 0 2.5rem; }
 
-  .avatar { width: 4.25rem; height: 4.25rem; }
+  .avatar { width: 6.5rem; margin: -.5rem -.5rem .25rem .5rem; }
 
   .intro p { font-size: 1rem; }
 

@@ -236,22 +236,48 @@ p {
   color: var(--subtle);
 }
 
-.button,
-.button:visited {
-  display: inline-block;
-  margin-top: 1.25rem;
-  padding: .6rem 1.1rem;
-  border-radius: 8px;
-  background: var(--purple);
-  color: var(--base);
-  font-weight: 700;
-  text-decoration: none;
-  transition: background .15s;
+.email {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin: 1.25rem 0;
 }
 
-.button:hover {
-  background: var(--text);
-  color: var(--base);
+.email a {
+  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  font-weight: 700;
+  color: var(--text);
+  text-decoration-color: var(--purple);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+
+.email a:hover {
+  color: var(--purple);
+}
+
+.email button {
+  padding: .3rem .8rem;
+  border: 1px solid var(--overlay);
+  border-radius: 6px;
+  background: none;
+  color: var(--subtle);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.email button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.contact .dm {
+  font-size: .95rem;
+  color: var(--muted);
 }
 
 /* socials, heatmap, listening */
@@ -380,12 +406,11 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0;
   padding: .2rem .55rem;
   border-radius: 8px;
-  background: none;
   color: var(--subtle);
-  font-weight: 400;
+  text-decoration: none;
+  transition: background .15s, color .15s;
 }
 
 .switcher .button:hover {
@@ -431,11 +456,6 @@ p {
   }
 
   .offer dd { margin-bottom: .75rem; }
-
-  .button {
-    display: block;
-    text-align: center;
-  }
 
   .switcher { flex-direction: column; gap: .25rem; }
 

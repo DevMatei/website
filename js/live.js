@@ -1,22 +1,35 @@
-// make-a-wrapped stats (metrics endpoint has no cors so it goes through shields)
-const WRAPS = 'https://img.shields.io/badge/dynamic/json.json?url=https%3A%2F%2Fwrapped.devmatei.com%2Fmetrics%2Fwrapped&query=%24.count&label=wraps';
+// make-a-wrapped numbers and prs i reviewed on is-a.dev / is-a.bot
 const REPO = 'https://api.github.com/repos/DevMatei/make-a-wrapped';
+const REVIEWS = 'https://api.github.com/search/issues?per_page=1&q=' +
+  encodeURIComponent('type:pr reviewed-by:DevMatei -author:DevMatei repo:is-a-dev/register repo:free-domains/is-a.bot');
+
+function show(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.hidden = false;
+}
+
+// wraps count goes through shields since the metrics endpoint has no cors
+const WRAPS = 'https://img.shields.io/badge/dynamic/json.json?url=https%3A%2F%2Fwrapped.devmatei.com%2Fmetrics%2Fwrapped&query=%24.count&label=wraps';
 
 Promise.allSettled([
   fetch(WRAPS).then(r => r.json()).then(d => Number(d.value)),
   fetch(REPO).then(r => r.json()).then(d => d.stargazers_count),
 ]).then(([wraps, stars]) => {
-  const el = document.getElementById('mw-stats');
-  if (wraps.value > 0) el.append(`${wraps.value.toLocaleString()} wraps made since Oct 2025`);
-  if (stars.value > 0) {
-    if (el.childNodes.length) el.append(' · ');
-    const a = document.createElement('a');
-    a.href = 'https://github.com/devmatei/make-a-wrapped';
-    a.textContent = `${stars.value.toLocaleString()} stars on GitHub`;
-    el.append(a);
-  }
-  el.hidden = !el.childNodes.length;
+  const bits = [];
+  if (wraps.value > 0) bits.push(`${wraps.value.toLocaleString()} wraps made`);
+  if (stars.value > 0) bits.push(`${stars.value.toLocaleString()} stars on GitHub`);
+  if (bits.length) show('mw-stats', ` · ${bits.join(' · ')}`);
 });
+
+fetch(REVIEWS).then(r => r.json()).then(d => {
+  if (!(d.total_count > 0)) return;
+  const b = document.createElement('b');
+  b.textContent = d.total_count.toLocaleString();
+  const el = document.getElementById('pr-stats');
+  el.append(' ', b, ' reviewed so far.');
+  el.hidden = false;
+}).catch(() => {});
 
 // what im listening to, from listenbrainz
 const LB = 'https://api.listenbrainz.org/1/user/devmatei';
